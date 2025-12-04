@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Senecare Nuevo
+
+This is a [Next.js](https://nextjs.org) project.
 
 ## Getting Started
 
@@ -16,21 +18,33 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Send Email with PDF
 
-## Learn More
+Sends an email with a generated PDF attachment to the specified recipient.
 
-To learn more about Next.js, take a look at the following resources:
+**Endpoint:** `POST /api/send-email`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Request Body:**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```json
+{
+  "to": "recipient@example.com",
+  "message": "Optional message content for the PDF"
+}
+```
 
-## Deploy on Vercel
+**Environment Variables:**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Ensure you have a `.env.local` file with the following keys:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+TENANT_ID=your_tenant_id
+CLIENT_ID=your_client_id
+CLIENT_SECRET=your_client_secret
+SMTP_FROM=noreply@senecare.com
+```
+
+**Note on Email Sending:**
+The current implementation uses `nodemailer` configured for Office 365. Depending on your Azure configuration (Client Credentials vs SMTP Auth), you may need to adjust `app/lib/mailer.ts` to use a specific transport or OAuth2 flow.
